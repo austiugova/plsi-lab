@@ -32,6 +32,8 @@ Each `ts` command prints one JSON envelope: read `ok` first; with `false`, give 
    Add `--term` for a marker, outcome or "healthy volunteers". Studies whose registry age or sex limits exclude the
    person are already left out (`dropped_by_fit`).
 3. **Read the 3-5 most relevant** with `<home>/ts show --nct <NCT id>`: the criteria, the sites and the contacts.
+   Its `sites` are the registry's first 50 in the registry's own order, not the nearest ones, so a large study can
+   list none near the person: take the nearest site from `search`, which sorts by the location asked for.
 4. **Give a short list**, best fit first. Per study: what it tests in one plain line, phase and status, the nearest
    site, the main inclusion and exclusion criteria in plain words (quoted as the registry gives them, never inferred),
    what the person should check with the study team, and the registry link.
