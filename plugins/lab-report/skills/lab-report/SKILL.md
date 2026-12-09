@@ -27,9 +27,10 @@ Write input files under `<home>/drafts/`. The plugin refuses any direct edit ins
 
 1. **Read the report as printed.** From the PDF, photo or text, list each result with its name, value, unit and the
    lab's reference range exactly as printed, and the date the blood was drawn. Never guess a value, unit or range
-   that is not legible: ask once. `lr markers` lists the markers the plugin knows (`marker` ids and labels): use the
-   id when the printed name clearly is that marker; otherwise keep the printed name (it is reported as unknown,
-   never forced onto a marker).
+   that is not legible: ask once. Run `lr markers` before writing the draft and take every id from its output;
+   an id that is not in it counts as an unknown marker and drops the blood-test age. Use the id when the printed
+   name clearly is that marker; otherwise keep the printed name (it is reported as unknown, never forced onto a
+   marker).
 2. **Ask once for what the blood-test age needs:** birth year and sex (F, M or X), if not given. Never ask for a
    name, address or record number, and never write one into a file.
 3. **Write `<home>/drafts/report.json`** and run `lr read --file <home>/drafts/report.json`:
@@ -45,7 +46,8 @@ Write input files under `<home>/drafts/`. The plugin refuses any direct edit ins
    - **blood-test age** (`age.blood_age`) next to their age (`age.age`) and the difference: what it is (an estimate
      of how old the body looks from nine routine blood markers, Levine 2018), that one test is a snapshot, and that
      it is not a diagnosis. Missing markers (`age.missing`): name them; no age is given without all nine;
-   - `unknown` markers: "not read by this plugin", with their printed value;
+   - `unknown` markers: "not read by this plugin", with their printed value. One of the nine the age needs landing
+     in `unknown` is a wrong id: take it from `lr markers` and read again before explaining anything;
    - a `unit_problem`: the unit could not be converted; ask the person to check the unit as printed;
    - end with the notice: *Generated automatically by AI and not reviewed by a clinician. Check with your clinician
      before acting on it.*
